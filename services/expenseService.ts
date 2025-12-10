@@ -13,8 +13,7 @@ export const deleteExpense = async (expenseId: string) => {
 export const subscribeToExpenses = (familyId: string, callback: (expenses: Expense[]) => void) => {
     const q = query(
         collection(db, 'expenses'),
-        where('familyId', '==', familyId),
-        orderBy('date', 'desc')
+        where('familyId', '==', familyId)
     );
 
     return onSnapshot(q, (snapshot) => {
@@ -22,6 +21,10 @@ export const subscribeToExpenses = (familyId: string, callback: (expenses: Expen
             id: doc.id,
             ...doc.data()
         } as Expense));
+
+        // Sort client-side to ensure consistent order
+        expenses.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
         callback(expenses);
     });
 };
