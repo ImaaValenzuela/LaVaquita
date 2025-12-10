@@ -1,0 +1,5 @@
+{
+  "name": "Familia Finance AI",
+  "description": "A smart family expense tracker powered by Gemini AI. Manage household finances, track spending by category, and visualize data with ease. Features role-based access and natural language expense entry.",
+  "requestFramePermissions": []
+}
